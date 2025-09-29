@@ -1,0 +1,24 @@
+import unittest
+from Calculadora import Calculadora
+
+class TestProducto(unittest.TestCase):
+
+    def setUp(self):
+        self.calc = Calculadora()
+
+    def test_numero_positivo(self):
+        self.assertEqual(self.calc.Division(10, 5), 2)
+
+    def test_numero_negativo(self):
+        self.assertEqual(self.calc.Division(-5, -5), 1)
+    
+    def test_numero_decimal(self):
+        self.assertEqual(self.calc.Division(-10.5, 5), -2.1)
+
+    def test_division_por_cero(self):
+        with self.assertRaises(ValueError):
+            self.calc.Division(10, 0)
+
+
+if __name__ == "__main__":
+    unittest.main() 

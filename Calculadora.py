@@ -34,11 +34,13 @@ class Calculadora:
         else:
             return a / b
         
-    def Potencia_2(self, a : float = 0):
-        if (math.isnan(a) or math.isnan(b)):
-            raise ValueError("a y b no puede ser nan: not a number")
-        else:
-            return a ** 2
+
+    def Potencia_2(self, a: float = 0):
+        if math.isnan(a):
+            raise ValueError("a no puede ser nan: not a number")
+        return a ** 2
+
+
         
     def Potencia_n(self, a : float = 0, n : int = 1):
         if (math.isnan(a) or math.isnan(n)):
@@ -59,7 +61,7 @@ if __name__ == "__main__":
     calc = Calculadora("Calculadora de Randy")
     
     a = 10.0
-    b = 15.0
+    b = 15
     c = 25.0
     n = 5
 
